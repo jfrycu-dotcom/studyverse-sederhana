@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyVerse Sederhana</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>✦ StudyVerse</h1>
+    <nav>
+      <button class="nav-btn active" data-page="tasks">Tugas</button>
+      <button class="nav-btn" data-page="focus">Fokus</button>
+      <button class="nav-btn" data-page="quiz">Kuis</button>
+      <button class="nav-btn" data-page="board">Papan Peringkat</button>
+      <button class="nav-btn" data-page="settings">Pengaturan</button>
+    </nav>
+  </header>
+
+  <div class="stats">
+    <span>⚡ XP: <b id="xp">0</b></span>
+    <span>🔥 Rentetan: <b id="streak">0</b> hari</span>
+  </div>
+
+  <main>
+    <section id="page-tasks" class="page active">
+      <h2>Daftar Tugas</h2>
+      <form id="taskForm" class="row">
+        <input id="taskInput" placeholder="Tulis tugas..." maxlength="200" />
+        <select id="prioInput">
+          <option value="Sedang">Sedang</option>
+          <option value="Tinggi">Tinggi</option>
+          <option value="Rendah">Rendah</option>
+        </select>
+        <button type="submit" class="primary">Tambah</button>
+      </form>
+      <ul id="taskList" class="list"></ul>
+      <p class="muted">Centang tugas untuk mendapat 25 XP (hanya sekali per tugas).</p>
+    </section>
+
+    <section id="page-focus" class="page">
+      <h2>Mode Fokus</h2>
+      <div class="timer" id="timer">25:00</div>
+      <div class="row center">
+        <button id="startBtn" class="primary">▶ Mulai</button>
+        <button id="resetBtn">↺ Atur Ulang</button>
+      </div>
+      <p class="muted">Sesi yang selesai sampai timer habis memberi 50 XP.</p>
+      <p>Sesi selesai: <b id="sessions">0</b> · Total fokus: <b id="focusTime">0m</b></p>
+    </section>
+
+    <section id="page-quiz" class="page">
+      <h2>Kuis Dasar Pemrograman</h2>
+
+      <div id="quizStart">
+        <input id="playerName" placeholder="Masukkan namamu" maxlength="100" />
+        <button id="beginQuiz" class="primary">Mulai Kuis</button>
+        <p class="muted">10 soal pilihan ganda. Setiap soal benar pertama kali memberi 50 XP.</p>
+      </div>
+
+      <div id="quizBox" class="hidden">
+        <div class="muted" id="qProgress"></div>
+        <h3 id="qText"></h3>
+        <div id="qOptions" class="options"></div>
+        <p id="qFeedback" class="feedback"></p>
+        <button id="qNext" class="primary">Periksa Jawaban</button>
+      </div>
+
+      <div id="quizResult" class="hidden card">
+        <div class="big" id="resScore"></div>
+        <p id="resText"></p>
+        <button id="restartQuiz" class="primary">Ulangi Kuis</button>
+      </div>
+    </section>
+
+    <section id="page-board" class="page">
+      <h2>Papan Peringkat</h2>
+      <p class="muted">Satu nilai terbaru per pemain. Diurutkan dari nilai tertinggi, lalu waktu tercepat.</p>
+      <ol id="leaderboard" class="list"></ol>
+      <h3>Riwayat Semua Pengerjaan</h3>
+      <ul id="history" class="list"></ul>
+    </section>
+
+    <section id="page-settings" class="page">
+      <h2>Pengaturan</h2>
+      <div class="setting"><span>Mode terang</span><input type="checkbox" id="themeToggle" /></div>
+      <div class="setting"><span>Efek suara</span><input type="checkbox" id="soundToggle" /></div>
+      <button id="resetAll">Atur Ulang Semua Data</button>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
