@@ -252,10 +252,12 @@ $("#themeToggle").addEventListener("change", (e) => {
   data.theme = e.target.checked ? "light" : "dark";
   applyTheme(); save();
 });
+
 $("#soundToggle").addEventListener("change", (e) => {
   data.sound = e.target.checked; save();
   if (data.sound) sounds.click();
 });
+
 $("#resetAll").addEventListener("click", () => {
   if (!confirm("Hapus semua data (tugas, XP, riwayat, dan papan peringkat)?")) return;
   data = structuredClone(defaults);
