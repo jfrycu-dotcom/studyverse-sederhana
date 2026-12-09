@@ -7,6 +7,7 @@
   --accent2: #6de7f4;
   --line: #3c2d5e;
 }
+
 body.light {
   --bg: #f4effc;
   --panel: #ffffff;
@@ -16,6 +17,7 @@ body.light {
   --accent2: #0b8ea3;
   --line: #d3bdf2;
 }
+
 * {
   box-sizing: border-box;
 }
